@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourtSide Badminton Club — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dash-body">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <div class="dash-brand">
+        <svg class="shuttle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L7 12l5 3 5-3-5-10z" />
+          <path d="M9.5 13.5L8 20h8l-1.5-6.5" />
+          <circle cx="12" cy="20" r="2" />
+        </svg>
+        <span>CourtSide Badminton</span>
+      </div>
+
+      <nav class="dash-nav" aria-label="Dashboard navigation">
+        <span class="user-pill" id="userBadge" hidden>
+          <span id="userGreeting">Club Member</span>
+          <span class="tier-tag" id="userTier">Member</span>
+        </span>
+        <button type="button" class="btn-secondary dash-btn" id="refreshBtn">Refresh</button>
+        <button type="button" class="btn-secondary dash-btn" id="logoutBtn">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main" id="dashboardMain" aria-live="polite" aria-busy="true">
+    <div class="dash-intro">
+      <h1>Player Dashboard</h1>
+      <p>Your upcoming court reservations, ladder standing, and recent club matches.</p>
+    </div>
+
+    <section id="dashLoading" class="dash-state-card" role="status" aria-label="Loading dashboard">
+      <div class="dash-spinner" aria-hidden="true"></div>
+      <p>Verifying session and loading your court data...</p>
+    </section>
+
+    <section id="dashError" class="dash-state-card dash-error-card" role="alert" hidden>
+      <h2>Unable to load dashboard</h2>
+      <p id="dashErrorMessage">Something went wrong while loading your data.</p>
+      <button type="button" class="btn-primary dash-retry-btn" id="retryBtn">Try Again</button>
+    </section>
+
+    <div id="dashContent" class="dash-content" hidden>
+      <section class="stats-grid" aria-label="Player statistics">
+        <article class="stat-card">
+          <span class="stat-label">Matches Played</span>
+          <strong class="stat-value" id="statMatches">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Win Rate</span>
+          <strong class="stat-value" id="statWinRate">0%</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Ladder Rank</span>
+          <strong class="stat-value" id="statRank">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Upcoming Bookings</span>
+          <strong class="stat-value" id="statUpcoming">0</strong>
+        </article>
+      </section>
+
+      <div class="dash-panels">
+        <section class="dash-panel" aria-label="Upcoming court bookings">
+          <header class="panel-header">
+            <h2>Upcoming Court Bookings</h2>
+          </header>
+          <p id="bookingsEmpty" class="empty-state" hidden>No upcoming court bookings scheduled.</p>
+          <ul id="bookingsList" class="dash-list"></ul>
+        </section>
+
+        <section class="dash-panel" aria-label="Recent club activity">
+          <header class="panel-header">
+            <h2>Recent Club Activity</h2>
+          </header>
+          <p id="activitiesEmpty" class="empty-state" hidden>No recent club activity to display.</p>
+          <ul id="activitiesList" class="dash-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="dashboard-api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
