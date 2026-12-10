@@ -30,6 +30,12 @@
           <li>Club ladder rankings &amp; match history</li>
           <li>Coaching sessions &amp; tournament sign-ups</li>
         </ul>
+
+        <div class="brand-meta" aria-label="Club hours and courts">
+          <span>6 Indoor Courts</span>
+          <span aria-hidden="true">•</span>
+          <span>Open 6:00 AM – 11:00 PM</span>
+        </div>
       </div>
     </section>
 
@@ -77,6 +83,7 @@
                 type="button"
                 class="toggle-password"
                 id="togglePassword"
+                aria-controls="password"
                 aria-label="Show password"
                 aria-pressed="false"
               >
@@ -91,10 +98,12 @@
               <input type="checkbox" id="rememberMe" name="rememberMe" />
               <span>Keep me signed in</span>
             </label>
+            <a href="dashboard.html" class="text-link">Open Dashboard</a>
           </div>
 
           <button type="submit" class="btn-primary" id="submitBtn">
-            Sign In
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="submitBtnText">Sign In</span>
           </button>
         </form>
 

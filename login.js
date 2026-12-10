@@ -6,6 +6,7 @@ const passwordError = document.getElementById("passwordError");
 const formAlert = document.getElementById("formAlert");
 const togglePasswordBtn = document.getElementById("togglePassword");
 const submitBtn = document.getElementById("submitBtn");
+const submitBtnText = document.getElementById("submitBtnText");
 const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
 const signupBtn = document.getElementById("signupBtn");
 const socialButtons = document.querySelectorAll("[data-provider]");
@@ -69,18 +70,32 @@ emailInput.addEventListener("input", () => {
   if (emailError.textContent) validateEmail();
 });
 
+emailInput.addEventListener("blur", () => {
+  if (emailInput.value.trim()) validateEmail();
+});
+
 passwordInput.addEventListener("input", () => {
   if (passwordError.textContent) validatePassword();
+});
+
+passwordInput.addEventListener("blur", () => {
+  if (passwordInput.value) validatePassword();
 });
 
 const rememberMeInput = document.getElementById("rememberMe");
 
 const LOGIN_ENDPOINT = "/api/auth/login";
+const DEFAULT_REDIRECT_URL = "dashboard.html";
 const REQUEST_TIMEOUT_MS = 10000;
 
 function setSubmitting(isSubmitting) {
   submitBtn.disabled = isSubmitting;
-  submitBtn.textContent = isSubmitting ? "Signing in..." : "Sign In";
+  const label = isSubmitting ? "Signing in..." : "Sign In";
+  if (submitBtnText) {
+    submitBtnText.textContent = label;
+  } else {
+    submitBtn.textContent = label;
+  }
   form.setAttribute("aria-busy", String(isSubmitting));
   submitBtn.setAttribute("aria-busy", String(isSubmitting));
 }
@@ -99,6 +114,7 @@ form.addEventListener("submit", async (event) => {
   const isPasswordValid = validatePassword();
   if (!isEmailValid || !isPasswordValid) {
     showAlert("Please fix the highlighted fields before signing in.", "error");
+    (!isEmailValid ? emailInput : passwordInput).focus();
     return;
   }
 
@@ -122,8 +138,8 @@ form.addEventListener("submit", async (event) => {
     if (response.ok) {
       const data = await response.json().catch(() => ({}));
       showAlert("Signed in successfully.", "success");
-      const redirectUrl = getSafeRedirectUrl(data);
-      if (redirectUrl && typeof window !== "undefined" && window.location) {
+      const redirectUrl = getSafeRedirectUrl(data) || DEFAULT_REDIRECT_URL;
+      if (typeof window !== "undefined" && window.location) {
         window.location.assign(redirectUrl);
       }
       return;
