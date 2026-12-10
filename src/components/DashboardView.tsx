@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import type { DashboardSummary } from "@/types/auth";
 
 interface DashboardViewProps {
@@ -26,6 +27,9 @@ export function DashboardView({ data, loading, error, onRetry, onLogout }: Dashb
                 <span className="tier-tag">{data.user.tier}</span>
               </span>
             ) : null}
+            <Link href="/book-court" className="btn-secondary dash-btn">
+              Book a Court
+            </Link>
             <button type="button" className="btn-secondary dash-btn" onClick={onRetry} disabled={loading}>
               Refresh
             </button>
