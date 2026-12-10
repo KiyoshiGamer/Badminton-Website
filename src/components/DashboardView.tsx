@@ -30,6 +30,9 @@ export function DashboardView({ data, loading, error, onRetry, onLogout }: Dashb
             <Link href="/book-court" className="btn-secondary dash-btn">
               Book a Court
             </Link>
+            <Link href="/users" className="btn-secondary dash-btn">
+              Users
+            </Link>
             <button type="button" className="btn-secondary dash-btn" onClick={onRetry} disabled={loading}>
               Refresh
             </button>
